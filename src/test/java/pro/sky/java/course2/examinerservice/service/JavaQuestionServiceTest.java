@@ -56,11 +56,13 @@ class JavaQuestionServiceTest {
 
     @Test
     void remove_ExistingQuestion_ShouldRemoveAndReturnQuestion() {
-        Question question = new Question("Что такое JVM?", "Java Virtual Machine");
-        javaQuestionService.add(question);
-        Question result = javaQuestionService.remove(question);
+        String questionText = "What is JVM?";
+        String answerText = "Java Virtual Machine";
+        javaQuestionService.add(questionText, answerText);
+        Question result = javaQuestionService.remove(new Question(questionText, answerText));
         assertNotNull(result);
-        assertEquals(question, result);
+        assertEquals(questionText, result.getQuestion());
+        assertEquals(answerText, result.getAnswer());
         assertEquals(0, javaQuestionService.getAll().size());
     }
 
@@ -80,6 +82,16 @@ class JavaQuestionServiceTest {
         assertThrows(UnsupportedOperationException.class, () -> {
             result.add(new Question("Q3", "A3"));
         });
+    }
+
+    @Test
+    void getAll_ShouldReturnAllQuestionsAsQuestionObjects() {
+        javaQuestionService.add("Q1", "A1");
+        javaQuestionService.add("Q2", "A2");
+        Collection<Question> result = javaQuestionService.getAll();
+        assertEquals(2, result.size());
+        assertTrue(result.stream().anyMatch(q -> q.getQuestion().equals("Q1") && q.getAnswer().equals("A1")));
+        assertTrue(result.stream().anyMatch(q -> q.getQuestion().equals("Q2") && q.getAnswer().equals("A2")));
     }
 
     @Test
@@ -176,5 +188,16 @@ class JavaQuestionServiceTest {
         javaQuestionService.add(questionText, "Ответ 2"); // Обновляем ответ
         assertEquals(1, javaQuestionService.getAll().size());
         assertEquals("Ответ 2", javaQuestionService.find(questionText).getAnswer());
+    }
+
+    @Test
+    void find_ExistingQuestion_ShouldReturnQuestionObject() {
+        String questionText = "Что такое Java?";
+        String answerText = "Язык программирования";
+        javaQuestionService.add(questionText, answerText);
+        Question result = javaQuestionService.find(questionText);
+        assertNotNull(result);
+        assertEquals(questionText, result.getQuestion());
+        assertEquals(answerText, result.getAnswer());
     }
 }

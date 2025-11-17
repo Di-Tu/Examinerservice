@@ -26,7 +26,6 @@ public class JavaQuestionController {
 
     @GetMapping("/remove")
     public Question removeQuestion(@RequestParam String question, @RequestParam String answer) {
-        // Создаем объект Question для удаления
         Question questionToRemove = new Question(question, answer);
         return service.remove(questionToRemove);
     }
@@ -37,7 +36,7 @@ public class JavaQuestionController {
         return Map.of("count", questions.size(), "questions", questions);
     }
 
-    //     * Найти вопрос по точному совпадению текста вопроса
+    //     Найти вопрос по точному совпадению текста вопроса
     @GetMapping("/find")
     public ResponseEntity<Question> findQuestion(@RequestParam String question) {
         Question found = service.find(question);

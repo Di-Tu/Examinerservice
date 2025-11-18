@@ -106,4 +106,24 @@ class ExaminerServiceImplTest {
         assertTrue(result.contains(singleQuestion));
         verify(questionService, never()).getRandomQuestion();
     }
+
+    @Test
+    void getQuestions_OneQuestionInCollection_ShouldReturnThatQuestion() {
+        Question singleQuestion = new Question("Single", "Answer");
+        when(questionService.getAll()).thenReturn(Set.of(singleQuestion));
+        Collection<Question> result = examinerService.getQuestions(1);
+        assertEquals(1, result.size());
+        assertTrue(result.contains(singleQuestion));
+    }
+
+    @Test
+    void getQuestions_WhenRandomReturnsDuplicates_ShouldMakeAdditionalCalls() {
+        Question question1 = new Question("Q1", "A1");
+        Question question2 = new Question("Q2", "A2");
+        when(questionService.getAll()).thenReturn(Set.of(question1, question2, new Question("Q3", "A3")));
+        when(questionService.getRandomQuestion()).thenReturn(question1).thenReturn(question1).thenReturn(question2);
+        Collection<Question> result = examinerService.getQuestions(2);
+        assertEquals(2, result.size());
+        verify(questionService, times(3)).getRandomQuestion(); // На один вызов больше из-за дубликата
+    }
 }

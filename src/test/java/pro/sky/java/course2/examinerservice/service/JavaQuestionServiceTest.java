@@ -6,9 +6,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 import pro.sky.java.course2.examinerservice.domain.Question;
 
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -126,6 +124,20 @@ class JavaQuestionServiceTest {
             }
         }
         assertTrue(uniqueResults.size() > 1, "Должны были вернуться разные вопросы, но: " + uniqueResults.size());
+    }
+
+    @Test
+    void getRandomQuestion_Distribution_ShouldBeFair() {
+        javaQuestionService.add("Q1", "A1");
+        javaQuestionService.add("Q2", "A2");
+        Map<String, Integer> distribution = new HashMap<>();
+        int iterations = 1000;
+        for (int i = 0; i < iterations; i++) {
+            Question question = javaQuestionService.getRandomQuestion();
+            distribution.merge(question.getQuestion(), 1, Integer::sum);
+        }
+        assertTrue(distribution.get("Q1") > iterations * 0.4); // ~40% минимум
+        assertTrue(distribution.get("Q2") > iterations * 0.4); // ~40% минимум
     }
 
     @Test

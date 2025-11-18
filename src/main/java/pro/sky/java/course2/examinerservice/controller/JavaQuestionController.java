@@ -1,5 +1,6 @@
 package pro.sky.java.course2.examinerservice.controller;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,7 +16,7 @@ public class JavaQuestionController {
 
     private final QuestionServices service;
 
-    public JavaQuestionController(QuestionServices service) {
+    public JavaQuestionController(@Qualifier("javaQuestionService") QuestionServices service) {
         this.service = service;
     }
 

@@ -17,4 +17,6 @@ public interface QuestionServices {
     Question find(String question);
 
     Question getRandomQuestion();
+
+    String getSubjectName();
 }
